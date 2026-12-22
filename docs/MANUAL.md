@@ -4,15 +4,13 @@ Reverb, echo and chorus for the TORAIZ SP-16 running DriftOS · vcloak · versio
 
 ## Inspiration: the Sega Saturn’s sound chip
 
-SAKURA is a reverb, echo and chorus built around the way the Sega Saturn did effects in the mid-1990s. The console’s sound came from one Yamaha chip, the [YMF292-F](https://en.wikipedia.org/wiki/Yamaha_YMF292), better known as the SCSP. Next to its 32 voices sat a small effects processor that games could program themselves.
+SAKURA is a reverb, echo and chorus coded in the way the Sega Saturn did effects in the mid-1990s. The Saturn's sound came from one Yamaha chip, the [YMF292-F](https://en.wikipedia.org/wiki/Yamaha_YMF292), better known as the SCSP. The SCSP is a 32 voice chip that has an auxiliary effects processor.
 
-That processor is why Saturn reverb has a character of its own. According to [Sega’s SCSP manual](https://segaretro.org/images/2/2f/ST-077-R2-052594.pdf), it had 128 program steps for each sample and could touch sound memory at most 64 times in that span. Every echo had to live in a delay buffer of 8K, 16K, 32K or 64K words, inside the 512 KB of sound memory. A long, smooth reverb was a luxury, so programs leaned on a few delay lines and short loops.
+The effects processor is why Saturn's reverb has a character of its own. According to [Sega’s SCSP manual](https://segaretro.org/images/2/2f/ST-077-R2-052594.pdf), it had 128 program steps for each sample and could touch sound memory at most 64 times in that span. Every echo had to live in a delay buffer of 8K, 16K, 32K or 64K words, inside the 512 KB of sound memory. A long, smooth reverb was a luxury, so programs leaned on a few delay lines and short loops.
 
 ### Where the grit comes from
 
-The processor worked in 24-bit numbers, but its delay memory held only 16 bits per sample. To fit, each value was packed as a sign, a 4-bit exponent and an 11-bit mantissa. Loud sounds lose fine detail and quiet sounds keep it, so the noise rises and falls with the music. Because a reverb writes its own tail back to memory again and again, that rounding builds into a soft grain.
-
-![SAKURA's signal path](signal-path.png)
+The processor worked in 24-bit numbers, but its delay memory held only 16 bits per sample. In order to fit in memory, each value was packed as a sign, a 4-bit exponent, and an 11-bit mantissa. Loud sounds lose fine detail and quiet sounds keep it, so the noise rises and falls with the music. Because the reverb writes its own tail back to memory again and again, that rounding builds into a soft grain.
 
 ### What SAKURA reproduces
 
@@ -29,22 +27,22 @@ The memory format was checked against the open-source emulator MAME: all 16.7 mi
 
 ### Where it differs from a real Saturn
 
-SAKURA copies the chip’s arithmetic and memory, not its instruction-by-instruction timing. Four programs are ported from [Echo of Saturn](https://github.com/notadvlpr/echo-of-saturn), an open-source project whose author also says it is not cycle-exact. The other programs are additions. No program from Sega or from any game is included, and SAKURA has not been compared with recordings of a real console.
+SAKURA copies the chip’s arithmetic and memory, not its instruction-by-instruction timing. Four programs are ported from [Echo of Saturn](https://github.com/notadvlpr/echo-of-saturn), an open-source, non-cycle exact, project. No program from Sega or from any game is included.
 
 ## Install and quick start
 
 1. Copy `SAKURA.clap` into the `Plugins` folder on your USB stick. Replace any older copy.
 2. Put the stick in the SP-16. DriftOS scans for plugins when it starts.
-3. Add SAKURA to a track, then open its page on the touch screen.
-4. Play something. With the default settings you hear the Hall program at 35 % mix.
+3. Add SAKURA to a track (or use it in the Send FX), then open the plugin page.
+4. Play something!
 5. Tap **>** under Program to step through the nine programs.
-6. Drag the dot in the picture to set the tail: up for a longer decay, right for a darker one.
+6. Adjust settings as desired.
 
 You can set every control while the track is silent. SAKURA adds no latency.
 
 ## The screen
 
-SAKURA has two pages, Effect and More. Tap their names at the top right to switch. The six encoders follow the page you are on.
+SAKURA has two pages, **Effect** and **More**. Tap their names at the top right to switch. The six encoders follow the page you are on.
 
 The Effect page, with the Hall program playing:
 
@@ -170,8 +168,7 @@ Controls not listed stay at their defaults.
 - **[Echo of Saturn](https://github.com/notadvlpr/echo-of-saturn)** by notadvlpr (MIT): the Hall, Reflect, Ping-Pong and Chorus programs.
 - **MAME**, copyright ElSemi and R. Belmont (BSD-3-Clause): the 16-bit memory format.
 - **Clouds and Beads** by Emilie Gillet (MIT): the reverbs behind Haze Dusk and Haze Clear. Not affiliated with Mutable Instruments.
-- **vcloak:** the Room, Plate and Cavern programs, pre-delay, low cut, stereo input to the reverbs, and the touch screen.
-
+- 
 Keep `LICENSES.txt` with the plugin if you pass it on. SAKURA is not connected with or endorsed by Sega or Yamaha.
 
 ### Sources
