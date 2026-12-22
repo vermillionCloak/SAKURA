@@ -1,6 +1,7 @@
 # SAKURA
 
-Reverb, echo and chorus built around the Sega Saturn's sound chip, for the Pioneer DJ TORAIZ SP-16 running [DriftOS](https://github.com/hdslave/DriftOS). A CLAP plugin with its own touch-screen page.
+Reverb, echo and chorus built around the Sega Saturn's sound chip, for the Pioneer DJ TORAIZ SP-16 running [DriftOS](https://github.com/hdslave/DriftOS). A CLAP plugin with its own touch-screen page. It copies the chip's arithmetic and memory format. It contains no program or code from Sega or from any game.
+
 
 ![SAKURA's Effect page](docs/sakura-effect-page.png)
 
@@ -27,10 +28,6 @@ git clone https://github.com/hdslave/DriftOS.git
 cd src
 DRIFTOS=/path/to/DriftOS sh build.sh
 ```
-
-## How close is it to a Saturn?
-
-It copies the chip's arithmetic and memory format, not its exact timing. It contains no program or code from Sega or from any game.
 
 ## Credits
 
