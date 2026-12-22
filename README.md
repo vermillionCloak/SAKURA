@@ -30,7 +30,7 @@ DRIFTOS=/path/to/DriftOS sh build.sh
 
 ## How close is it to a Saturn?
 
-It copies the chip's arithmetic and memory format, not its exact timing. It has not been compared with recordings of a real console, and it contains no program from Sega or from any game.
+It copies the chip's arithmetic and memory format, not its exact timing. It contains no program or code from Sega or from any game.
 
 ## Credits
 
