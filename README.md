@@ -28,6 +28,9 @@ git clone https://github.com/hdslave/DriftOS.git
 cd src
 DRIFTOS=/path/to/DriftOS sh build.sh
 ```
+## Samples
+
+[Atmospheric Pad sound with Sakura Reverb](sakura_sample_pad.wav)
 
 ## Credits
 
